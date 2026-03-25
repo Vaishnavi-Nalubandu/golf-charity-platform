@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Design Description exact palette */
+    --bg-outer: #071c15;
+    --bg-shell: #0e3326;
+    --bg-card: #123a2b;
+    --bg-card-alt: #164434;
+    --border-color: #1b4a39;
+    --gold: #c8a36a;
+    --gold-light: #d2b07a;
+    --gold-hero: #d7b77e;
+    --gold-dim: #8b6525;
+    --text-primary: #e8e2d6;
+    --text-secondary: #b9b2a6;
+    --text-muted: #7a8680;
+
+    /* shadcn/ui OKLCH tokens */
+    --background: 21.2% 0.037 164;
+    --foreground: 91.3% 0.008 82;
+    --card: 23.4% 0.045 162;
+    --card-foreground: 91.3% 0.008 82;
+    --popover: 25% 0.045 162;
+    --popover-foreground: 91.3% 0.008 82;
+    --primary: 71.5% 0.099 67;
+    --primary-foreground: 13% 0.03 164;
+    --secondary: 27% 0.045 162;
+    --secondary-foreground: 91.3% 0.008 82;
+    --muted: 27% 0.045 162;
+    --muted-foreground: 72% 0.01 80;
+    --accent: 71.5% 0.099 67;
+    --accent-foreground: 13% 0.03 164;
+    --destructive: 55% 0.23 27;
+    --destructive-foreground: 91.3% 0.008 82;
+    --border: 28.5% 0.048 162;
+    --input: 28.5% 0.048 162;
+    --ring: 71.5% 0.099 67;
+    --chart-1: 71.5% 0.099 67;
+    --chart-2: 60% 0.12 160;
+    --chart-3: 55% 0.14 200;
+    --chart-4: 45% 0.16 280;
+    --chart-5: 70% 0.15 45;
+    --sidebar: 23.4% 0.045 162;
+    --sidebar-foreground: 91.3% 0.008 82;
+    --sidebar-primary: 71.5% 0.099 67;
+    --sidebar-primary-foreground: 13% 0.03 164;
+    --sidebar-accent: 27% 0.045 162;
+    --sidebar-accent-foreground: 91.3% 0.008 82;
+    --sidebar-border: 28.5% 0.048 162;
+    --sidebar-ring: 71.5% 0.099 67;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+  .text-gold-light {
+    color: var(--gold-light);
+  }
+  .text-gold-hero {
+    color: var(--gold-hero);
+  }
+  .bg-gold {
+    background-color: var(--gold);
+  }
+  .bg-shell {
+    background-color: var(--bg-shell);
+  }
+  .bg-card-green {
+    background-color: var(--bg-card);
+  }
+  .border-gold {
+    border-color: var(--gold);
+  }
+  .border-panel {
+    border-color: var(--border-color);
+  }
+  .text-muted-green {
+    color: var(--text-secondary);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--gold-hero) 0%,
+      var(--gold) 50%,
+      var(--gold-dim) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-surface {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-glass {
+    background: linear-gradient(135deg, #123a2b 0%, #164434 100%);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-gold {
+    background-color: var(--gold);
+    color: #0e2a20;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 12px rgba(200, 163, 106, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-gold:hover {
+    background-color: var(--gold-light);
+    box-shadow: 0 4px 20px rgba(200, 163, 106, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(232, 226, 214, 0.35);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .section-bg {
+    background: var(--bg-shell);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+
+  /* Number ball for draws */
+  .number-ball {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    color: #0e2a20;
+    font-weight: 800;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(200, 163, 106, 0.4);
+  }
+}
